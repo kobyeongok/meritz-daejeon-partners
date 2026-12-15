@@ -563,10 +563,9 @@
     <!-- 4. VISUAL PROOF SLIDES -->
     <section class="slides-sec center">
       <span class="sec-tag">PROVEN SYSTEM</span>
-      <h2 class="sec-title">숫자로 확인하는<br /><span>독보적 플랫폼 구조</span></h2>
-      <p class="sec-desc">1차월 파트너스 유실적률 약 60% · 7차월부터 월 최대 18명 배당</p>
+      <h2 class="sec-title">비용과 리스크를 없앤<br /><span>3 ZERO 플랫폼 구조</span></h2>
+      <p class="sec-desc">DB 비용 0원 · 영업 비용 0원 · 무작위 콜 0%</p>
       <img class="slide-img" src="assets/slide_3zero.jpg" alt="3 ZERO 혁신 비즈니스 모델" />
-      <img class="slide-img" src="assets/slide_18people.jpg" alt="1차월 5명 보장 월 최대 18명 배당" />
     </section>
 
     <!-- 5. COMPARISON -->
@@ -661,7 +660,11 @@
       <h2>30초 간편 지원서 작성</h2>
       <p class="form-sub">작성해 주시면 대전권역 담당자가 확인 후 빠르게 연락드립니다.</p>
 
-      <form id="leadForm">
+      <form id="leadForm" action="https://formsubmit.co/proud0401@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="[당근광고] 메리츠 파트너스 대전권역 지점장 신규 지원!" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_next" value="https://kobyeongok.github.io/meritz-daejeon-partners/?submitted=1" />
         <div class="field">
           <label for="name">이름 <span>*</span></label>
           <input type="text" id="name" name="이름" placeholder="성함을 입력해 주세요" required />
@@ -785,48 +788,23 @@
     document.getElementById("closePrivacy").onclick = () => privacyModal.classList.remove("open");
     document.getElementById("closeSuccess").onclick = () => successModal.classList.remove("open");
 
-    // Form submit via FormSubmit AJAX
+    // Native POST submit (no CORS hang) + auto-open success modal on ?submitted=1 return
     const form = document.getElementById("leadForm");
     const submitBtn = document.getElementById("submitBtn");
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
+    form.addEventListener("submit", (e) => {
       if (!document.getElementById("consent").checked) {
+        e.preventDefault();
         alert("개인정보 수집 및 이용에 동의해 주세요.");
         return;
       }
       submitBtn.disabled = true;
       submitBtn.textContent = "접수 중입니다...";
-
-      const data = {
-        _subject: "[당근광고] 메리츠 파트너스 대전권역 지점장 신규 지원!",
-        _template: "table",
-        _captcha: "false",
-        이름: document.getElementById("name").value.trim(),
-        연락처: document.getElementById("phone").value.trim(),
-        출생연도: document.getElementById("birth").value.trim(),
-        거주지역: document.getElementById("region").value,
-        경력여부: document.getElementById("career").value,
-        상담가능시간: document.getElementById("calltime").value,
-        유입경로: window.location.href
-      };
-
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(data)
-        });
-        if (!res.ok) throw new Error("submit_failed");
-        form.reset();
-        document.getElementById("consent").checked = true;
-        successModal.classList.add("open");
-      } catch (err) {
-        alert("접수 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = "간편 지원서 제출하기";
-      }
     });
+
+    if (new URLSearchParams(window.location.search).get("submitted") === "1") {
+      successModal.classList.add("open");
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
   </script>
 </body>
 </html>
