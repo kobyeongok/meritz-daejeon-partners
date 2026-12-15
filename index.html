@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>메리츠화재 파트너스 충청센터(대전권역) 지점장 모집</title>
+  <meta name="description" content="영업비 0원 · DB 구입비 0원 · 의무 콜타임 NO! 교육비 3개월 최대 850만원(환수없음). 대전권역 메리츠화재 파트너스 지점장 30초 간편 지원." />
+  <meta property="og:title" content="[대전권역] 메리츠화재 파트너스 지점장 모집" />
+  <meta property="og:description" content="영업비·DB비용·의무콜 ZERO | 교육비 3개월 최대 850만원 · 1차월 파트너 5명 보장 배당" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --red: #E6002D;
+      --red-dark: #B50023;
+      --red-soft: #FFF1F3;
+      --navy: #111827;
+      --navy-mid: #1E293B;
+      --text: #1F2937;
+      --muted: #6B7280;
+      --bg: #F3F4F6;
+      --card: #FFFFFF;
+      --gold: #FFE55C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      background: #E5E7EB;
+      color: var(--text);
+      line-height: 1.55;
+      letter-spacing: -0.02em;
+    }
+    .wrap {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--card);
+      min-height: 100vh;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
+      padding-bottom: 90px;
+    }
+
+    /* 1. HERO */
+    .hero {
+      background: linear-gradient(165deg, #C80027 0%, #7A0018 46%, #141926 100%);
+      color: #fff;
+      padding: 28px 22px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      pointer-events: none;
+    }
+    .brand-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .hero-eyebrow {
+      font-size: 15px;
+      font-weight: 600;
+      color: #FFD6DC;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.55;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-box {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 13px 6px;
+      backdrop-filter: blur(6px);
+    }
+    .stat-label { font-size: 11px; color: #FFD6DC; font-weight: 600; margin-bottom: 4px; }
+    .stat-val { font-size: 16px; font-weight: 900; color: #fff; line-height: 1.2; }
+    .stat-val em { font-style: normal; color: var(--gold); }
+
+    /* SECTION COMMON */
+    section { padding: 38px 20px; }
+    .sec-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red);
+      background: var(--red-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .sec-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.3;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+    .sec-title span { color: var(--red); }
+    .sec-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+    .center { text-align: center; }
+
+    /* 2. PAIN POINTS */
+    .pain-sec { background: #141926; color: #fff; }
+    .pain-sec .sec-tag { background: rgba(230,0,45,0.22); color: #FF7A8F; }
+    .pain-sec .sec-title { color: #fff; }
+    .pain-sec .sec-desc { color: #9CA3AF; }
+    .pain-list { display: flex; flex-direction: column; gap: 10px; }
+    .pain-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      text-align: left;
+    }
+    .pain-icon {
+      flex-shrink: 0;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      background: rgba(230,0,45,0.22);
+      color: #FF6B81;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 14px;
+    }
+    .pain-item strong { display: block; font-size: 15px; color: #fff; margin-bottom: 2px; }
+    .pain-item p { font-size: 13px; color: #9CA3AF; }
+    .pain-bridge {
+      margin-top: 20px;
+      background: linear-gradient(90deg, var(--red), #FF4D6D);
+      border-radius: 14px;
+      padding: 15px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      text-align: center;
+    }
+
+    /* 3. BENEFITS 2x2 */
+    .benefits-sec { background: #F8FAFC; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .b-card {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 18px 14px;
+      box-shadow: 0 4px 14px rgba(17,24,39,0.04);
+      text-align: left;
+    }
+    .b-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+    .b-card h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.3;
+      margin-bottom: 6px;
+      word-break: keep-all;
+    }
+    .b-card h3 span { color: var(--red); }
+    .b-card p {
+      font-size: 12.5px;
+      color: #4B5563;
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* 4. SLIDE PROOF */
+    .slides-sec { background: #fff; padding-top: 28px; padding-bottom: 28px; }
+    .slide-img {
+      width: 100%;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    /* 5. COMPARISON */
+    .comp-sec { background: #F8FAFC; }
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .comp-col {
+      border-radius: 16px;
+      padding: 18px 13px;
+    }
+    .comp-old {
+      background: #1F2937;
+      color: #D1D5DB;
+    }
+    .comp-new {
+      background: linear-gradient(180deg, #FFF5F6 0%, #FFFFFF 100%);
+      border: 2px solid var(--red);
+      box-shadow: 0 8px 22px rgba(230,0,45,0.12);
+    }
+    .comp-head {
+      font-size: 14px;
+      font-weight: 900;
+      text-align: center;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .comp-new .comp-head {
+      color: var(--red);
+      border-bottom-color: rgba(230,0,45,0.18);
+    }
+    .comp-ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; line-height: 1.4; }
+    .comp-old li::before { content: "✕ "; color: #9CA3AF; font-weight: 800; }
+    .comp-new li { color: var(--navy); font-weight: 700; }
+    .comp-new li::before { content: "✓ "; color: var(--red); font-weight: 900; }
+
+    /* 6. ROUTINE & CURRICULUM */
+    .routine-sec { background: #fff; }
+    .steps { display: flex; flex-direction: column; gap: 10px; }
+    .step-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #F9FAFB;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .step-badge {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-row strong { display: block; font-size: 15px; color: var(--navy); margin-bottom: 2px; }
+    .step-row span { font-size: 13px; color: #4B5563; }
+
+    /* 7. TARGET CHECKLIST */
+    .check-sec { background: #FFF8F8; }
+    .check-list { display: flex; flex-direction: column; gap: 10px; }
+    .check-item {
+      background: #fff;
+      border: 1px solid #FDE2E7;
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .check-dot {
+      flex-shrink: 0;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: var(--red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* 8. FORM SECTION */
+    .notice-box {
+      background: #fff;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin: 0 20px 18px;
+      font-size: 13.5px;
+      color: #374151;
+    }
+    .notice-box strong { color: var(--red); display: block; font-size: 15px; margin-bottom: 4px; }
+
+    .form-sec {
+      background: linear-gradient(180deg, #C80027 0%, #9E001E 100%);
+      color: #fff;
+      padding: 36px 20px 40px;
+    }
+    .form-sec h2 {
+      font-size: 24px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .form-sec .form-sub {
+      text-align: center;
+      font-size: 13.5px;
+      color: #FFD6DC;
+      margin-bottom: 22px;
+    }
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .field label span { color: var(--gold); }
+    .field input, .field select {
+      width: 100%;
+      height: 48px;
+      border-radius: 10px;
+      border: none;
+      padding: 0 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--navy);
+      background: #fff;
+      outline: none;
+    }
+    .field input:focus, .field select:focus {
+      box-shadow: 0 0 0 3px rgba(255, 229, 92, 0.55);
+    }
+    .submit-btn {
+      width: 100%;
+      height: 56px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 12px;
+      background: #111827;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .submit-btn:active { transform: scale(0.985); }
+    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .consent-box {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .consent-left { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .consent-left input { width: 18px; height: 18px; accent-color: #111827; }
+    .consent-view {
+      color: var(--gold);
+      text-decoration: underline;
+      font-size: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #F3F4F6;
+      color: #6B7280;
+      padding: 24px 20px 30px;
+      font-size: 12px;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    /* STICKY BOTTOM CTA */
+    .sticky-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 500px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.96) 28%);
+      z-index: 90;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .sticky-cta.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 100%);
+    }
+    .sticky-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      height: 54px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, #D9002A 0%, #B00022 100%);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(200,0,39,0.38);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; z-index: 200;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      color: var(--text);
+      width: 100%;
+      max-width: 420px;
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .modal-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 10px; color: var(--navy); }
+    .modal-card p { font-size: 13.5px; color: #4B5563; line-height: 1.6; margin-bottom: 18px; text-align: left; }
+    .modal-close {
+      width: 100%; height: 46px; border: none; border-radius: 10px;
+      background: var(--navy); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- 1. HERO -->
+    <header class="hero">
+      <div class="brand-bar"><span class="brand-dot"></span> MERITZ PARTNERS · 충청센터(대전권역)</div>
+      <div class="hero-eyebrow">영업비·DB비용·의무콜 없는 새로운 플랫폼</div>
+      <h1>메리츠화재 파트너스<br /><span>지점장 모집</span></h1>
+      <p class="hero-sub">
+        직접 고객을 찾아 헤매는 개척 영업이 아닙니다.<br />
+        회사가 배정한 N잡러 파트너스의 관리·코칭에 집중하세요.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">초기 교육비 지원</div>
+          <div class="stat-val">3개월 최대<br /><em>850만원</em></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">영업비·DB·의무콜</div>
+          <div class="stat-val">부담 ZERO<br /><em>0원</em></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">1차월 인재 배당</div>
+          <div class="stat-val">5명 보장<br /><em>최대 18명</em></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. PAIN POINTS -->
+    <section class="pain-sec center">
+      <span class="sec-tag">WHY MERITZ PARTNERS</span>
+      <h2 class="sec-title">기존 영업·보험 조직,<br />왜 오래 버티기 힘들까요?</h2>
+      <p class="sec-desc">매달 나가는 고정 비용과 끝없는 개척 압박 때문이었습니다.</p>
+      <div class="pain-list">
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>
+            <strong>대면영업 교통비·식대 등 영업비 부담</strong>
+            <p>계약이 나기도 전에 매달 활동 경비가 먼저 지출되는 구조</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>
+            <strong>비용을 들여 사야 하는 유료 DB와 지인 영업</strong>
+            <p>개인 인맥·연고 영업이나 고가의 DB 구입 비용 부담</p>
+          </div>
+        </div>
+        <div class="pain-item">
+          <div class="pain-icon">✕</div>
+          <div>
+            <strong>강제 의무 콜타임과 무작위 콜 압박</strong>
+            <p>거절 스트레스와 비효율적인 콜타임 채우기</p>
+          </div>
+        </div>
+      </div>
+      <div class="pain-bridge">메리츠화재 파트너스는 이 3가지를 완전히 없앴습니다!</div>
+    </section>
+
+    <!-- 3. CORE BENEFITS -->
+    <section class="benefits-sec center">
+      <span class="sec-tag">4 CORE BENEFITS</span>
+      <h2 class="sec-title">메리츠 파트너스 지점장은<br /><span>시작부터 다릅니다</span></h2>
+      <p class="sec-desc">대전권역 충청센터 전담 육성·지원 시스템</p>
+      <div class="grid-2">
+        <div class="b-card">
+          <div class="b-num">BENEFIT 01</div>
+          <h3>영업비 <span>0원</span></h3>
+          <p>대면영업처럼 교통비·식대·활동 경비나 초기 투자금 부담이 전혀 없습니다.</p>
+        </div>
+        <div class="b-card">
+          <div class="b-num">BENEFIT 02</div>
+          <h3>DB 구입비 <span>0원</span></h3>
+          <p>회사가 광고로 연결한 파트너스를 100% 무상 배당합니다. 리쿠르팅 부담 NO!</p>
+        </div>
+        <div class="b-card">
+          <div class="b-num">BENEFIT 03</div>
+          <h3>의무 콜타임 <span>NO</span></h3>
+          <p>강제 콜타임·무작위 콜 없이 배정된 파트너스의 관리·코칭에만 집중합니다.</p>
+        </div>
+        <div class="b-card">
+          <div class="b-num">BENEFIT 04</div>
+          <h3>교육비 3개월<br /><span>최대 850만원</span></h3>
+          <p>3차월까지 교육지원비 지급(환수 없음) + 1차월 파트너 5명 100% 보장 배당!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VISUAL PROOF SLIDES -->
+    <section class="slides-sec center">
+      <span class="sec-tag">PROVEN SYSTEM</span>
+      <h2 class="sec-title">숫자로 확인하는<br /><span>독보적 플랫폼 구조</span></h2>
+      <p class="sec-desc">1차월 파트너스 유실적률 약 60% · 7차월부터 월 최대 18명 배당</p>
+      <img class="slide-img" src="assets/slide_3zero.jpg" alt="3 ZERO 혁신 비즈니스 모델" />
+      <img class="slide-img" src="assets/slide_18people.jpg" alt="1차월 5명 보장 월 최대 18명 배당" />
+    </section>
+
+    <!-- 5. COMPARISON -->
+    <section class="comp-sec center">
+      <span class="sec-tag">REAL DIFFERENCE</span>
+      <h2 class="sec-title">기존 개척 영업 vs<br /><span>메리츠 파트너스 지점장</span></h2>
+      <p class="sec-desc">혼자 뛰는 영업에서 조직 레버리지 플랫폼으로</p>
+      <div class="comp-grid">
+        <div class="comp-col comp-old">
+          <div class="comp-head">기존 개척 영업</div>
+          <ul class="comp-ul">
+            <li>지인·연고 영업 및 유료 DB 구입</li>
+            <li>교통비·식대 등 매달 영업비 지출</li>
+            <li>강제 콜타임 및 무작위 콜 압박</li>
+            <li>직접 리쿠르팅해야 하는 조직 부담</li>
+            <li>활동 중단 시 소득 단절</li>
+          </ul>
+        </div>
+        <div class="comp-col comp-new">
+          <div class="comp-head">메리츠 파트너스</div>
+          <ul class="comp-ul">
+            <li>DB 구입비 0원 · 회사 무상 배당</li>
+            <li>영업비·초기 투자금 0원</li>
+            <li>의무 콜타임 NO · 관리/코칭 집중</li>
+            <li>1차월 5명 보장 → 최대 18명 배당</li>
+            <li>교육비 3개월 최대 850만 (환수X)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ROUTINE & CURRICULUM -->
+    <section class="routine-sec center">
+      <span class="sec-tag">ROLE &amp; GROWTH</span>
+      <h2 class="sec-title">지점장의 역할은<br /><span>관리와 코칭</span>입니다</h2>
+      <p class="sec-desc">1개월 정규 연수 + 3개월 압축 실무 코칭으로 초보도 안착</p>
+      <div class="steps" style="text-align:left;">
+        <div class="step-row">
+          <div class="step-badge">01</div>
+          <div>
+            <strong>파트너스 관계 관리</strong>
+            <span>배정된 N잡러(직장인·자영업자 등) 정기 소통 및 케어</span>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">02</div>
+          <div>
+            <strong>전산 보장분석 &amp; 설계 지원</strong>
+            <span>맞춤 전산 제안서 제작 및 최적 담보 비교 설계안 전달</span>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">03</div>
+          <div>
+            <strong>간편 인수심사 &amp; 청약 지원</strong>
+            <span>사전 심사 확인 및 비대면 전자서명 클로징 지원</span>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-badge">04</div>
+          <div>
+            <strong>첫 계약 및 성과 코칭</strong>
+            <span>파트너스별 목표 설정과 실적 달성 시책 극대화</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. TARGET CHECKLIST -->
+    <section class="check-sec center">
+      <span class="sec-tag">WHO WE ARE LOOKING FOR</span>
+      <h2 class="sec-title">이런 분이라면<br /><span>부담 없이 상담</span> 받아보세요</h2>
+      <p class="sec-desc">이력서 제출 전, 1:1 커피챗으로 조건부터 투명하게 확인하세요</p>
+      <div class="check-list" style="text-align:left;">
+        <div class="check-item"><span class="check-dot">✓</span>TM(인/아웃)·TC(POM)·전속/GA 보험 설계사 경력자</div>
+        <div class="check-item"><span class="check-dot">✓</span>영업·조직 관리, 고객 상담, 자영업 운영 경험자</div>
+        <div class="check-item"><span class="check-dot">✓</span>영업비·DB 구입비·의무 콜타임 부담에 지치신 분</div>
+        <div class="check-item"><span class="check-dot">✓</span>대전권역에서 체계적인 본사 지원으로 성장하고 싶은 분</div>
+      </div>
+    </section>
+
+    <div style="background:#FFF8F8; padding-bottom: 24px;">
+      <div class="notice-box">
+        <strong>대전권역 충청센터 모집은 정원 충족 시 마감될 수 있습니다</strong>
+        지원 여부는 설명을 들으신 뒤 결정하셔도 전혀 괜찮습니다.<br />
+        먼저 부담 없이 1:1 조건 안내·커피챗을 신청해 보세요!
+      </div>
+    </div>
+
+    <!-- 8. LEAD CAPTURE FORM -->
+    <section id="apply-form" class="form-sec">
+      <h2>30초 간편 지원서 작성</h2>
+      <p class="form-sub">작성해 주시면 대전권역 담당자가 확인 후 빠르게 연락드립니다.</p>
+
+      <form id="leadForm">
+        <div class="field">
+          <label for="name">이름 <span>*</span></label>
+          <input type="text" id="name" name="이름" placeholder="성함을 입력해 주세요" required />
+        </div>
+        <div class="field">
+          <label for="phone">연락처 (숫자만 입력) <span>*</span></label>
+          <input type="tel" id="phone" name="연락처" placeholder="예: 01012345678" required />
+        </div>
+        <div class="field">
+          <label for="birth">출생연도 (4자리) <span>*</span></label>
+          <input type="text" id="birth" name="출생연도" inputmode="numeric" maxlength="6" placeholder="예: 1985" required />
+        </div>
+        <div class="field">
+          <label for="region">거주 / 근무 희망 지역 <span>*</span></label>
+          <select id="region" name="거주지역" required>
+            <option value="">지역을 선택해 주세요</option>
+            <option value="대전 서구">대전 서구</option>
+            <option value="대전 유성구">대전 유성구</option>
+            <option value="대전 중구">대전 중구</option>
+            <option value="대전 동구">대전 동구</option>
+            <option value="대전 대덕구">대전 대덕구</option>
+            <option value="세종특별자치시">세종특별자치시</option>
+            <option value="충남 (천안·아산·계룡 등)">충남 (천안·아산·계룡 등)</option>
+            <option value="충북 (청주·옥천 등)">충북 (청주·옥천 등)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="career">관련 경력 여부 <span>*</span></label>
+          <select id="career" name="경력여부" required>
+            <option value="">선택해 주세요</option>
+            <option value="TM·TC 영업 경력">TM·TC 영업 경력</option>
+            <option value="보험 설계사(전속/GA) 경력">보험 설계사(전속/GA) 경력</option>
+            <option value="일반 영업·조직 관리 경력">일반 영업·조직 관리 경력</option>
+            <option value="고객 상담·자영업 경험">고객 상담·자영업 경험</option>
+            <option value="경력 무관 / 신규 도전">경력 무관 / 신규 도전</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="calltime">통화 / 상담 가능 시간 <span>*</span></label>
+          <select id="calltime" name="상담가능시간" required>
+            <option value="">선택해 주세요</option>
+            <option value="오전 10:00 ~ 12:00">오전 10:00 ~ 12:00</option>
+            <option value="오후 14:00 ~ 16:00">오후 14:00 ~ 16:00</option>
+            <option value="오후 18:00 ~ 20:00">오후 18:00 ~ 20:00</option>
+            <option value="시간 무관 / 문자·카톡 먼저 선호">시간 무관 / 문자·카톡 먼저 선호</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">간편 지원서 제출하기</button>
+
+        <div class="consent-box">
+          <label class="consent-left">
+            <input type="checkbox" id="consent" checked required />
+            <span>[필수] 개인정보 수집 및 이용 동의</span>
+          </label>
+          <button type="button" class="consent-view" id="openPrivacy">내용 보기</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <strong>메리츠화재 파트너스 충청센터 (대전권역)</strong><br />
+      대전광역시 서구 대덕대로 247, 아모레퍼시픽 7층<br />
+      본 페이지는 메리츠화재 파트너스 지점장(관리매니저) 채용 상담 안내를 위해 제작되었습니다.<br />
+      교육지원비 및 배당 조건은 회사 내규 및 교육 수료 기준에 따라 적용됩니다.
+    </footer>
+  </div>
+
+  <!-- STICKY CTA -->
+  <div class="sticky-cta" id="stickyCta">
+    <a href="#apply-form" class="sticky-btn">30초 이내 간편 지원하기 ▼</a>
+  </div>
+
+  <!-- PRIVACY MODAL -->
+  <div class="modal-bg" id="privacyModal">
+    <div class="modal-card">
+      <h3>개인정보 수집 및 이용 동의</h3>
+      <p>
+        1. 수집 항목: 이름, 연락처, 출생연도, 거주지역, 경력여부, 상담가능시간<br />
+        2. 수집 목적: 메리츠화재 파트너스 충청센터(대전권역) 지점장 채용 상담 및 1:1 안내<br />
+        3. 보유 및 이용 기간: 상담 완료 후 3개월 또는 동의 철회 시 즉시 파기<br />
+        * 귀하는 동의를 거부할 권리가 있으나, 거부 시 채용 상담 접수가 제한될 수 있습니다.
+      </p>
+      <button type="button" class="modal-close" id="closePrivacy">확인</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-bg" id="successModal">
+    <div class="modal-card">
+      <h3>지원이 정상 접수되었습니다! 🎉</h3>
+      <p style="text-align:center;">
+        메리츠화재 파트너스 충청센터(대전권역) 담당자가<br />
+        확인 후 요청하신 시간에 빠르게 연락드리겠습니다.
+      </p>
+      <button type="button" class="modal-close" id="closeSuccess">확인</button>
+    </div>
+  </div>
+
+  <script>
+    // FormSubmit target email
+    const TARGET_EMAIL = "proud0401@gmail.com";
+
+    // Auto-hide sticky CTA when form is visible
+    const stickyCta = document.getElementById("stickyCta");
+    const applyForm = document.getElementById("apply-form");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          stickyCta.classList.toggle("hidden", e.isIntersecting);
+        });
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(applyForm);
+
+    // Modals
+    const privacyModal = document.getElementById("privacyModal");
+    const successModal = document.getElementById("successModal");
+    document.getElementById("openPrivacy").onclick = () => privacyModal.classList.add("open");
+    document.getElementById("closePrivacy").onclick = () => privacyModal.classList.remove("open");
+    document.getElementById("closeSuccess").onclick = () => successModal.classList.remove("open");
+
+    // Form submit via FormSubmit AJAX
+    const form = document.getElementById("leadForm");
+    const submitBtn = document.getElementById("submitBtn");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!document.getElementById("consent").checked) {
+        alert("개인정보 수집 및 이용에 동의해 주세요.");
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = "접수 중입니다...";
+
+      const data = {
+        _subject: "[당근광고] 메리츠 파트너스 대전권역 지점장 신규 지원!",
+        _template: "table",
+        _captcha: "false",
+        이름: document.getElementById("name").value.trim(),
+        연락처: document.getElementById("phone").value.trim(),
+        출생연도: document.getElementById("birth").value.trim(),
+        거주지역: document.getElementById("region").value,
+        경력여부: document.getElementById("career").value,
+        상담가능시간: document.getElementById("calltime").value,
+        유입경로: window.location.href
+      };
+
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(TARGET_EMAIL)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify(data)
+        });
+        if (!res.ok) throw new Error("submit_failed");
+        form.reset();
+        document.getElementById("consent").checked = true;
+        successModal.classList.add("open");
+      } catch (err) {
+        alert("접수 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "간편 지원서 제출하기";
+      }
+    });
+  </script>
+</body>
+</html>
