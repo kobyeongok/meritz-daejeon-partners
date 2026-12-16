@@ -621,7 +621,10 @@
     observer.observe(chatSection);
 
     // 당근 앱 프로필 딥링크를 먼저 시도하고, 앱이 열리지 않으면 웹 프로필로 이동
+    // 안드로이드는 intent URL(당근 앱 내 웹뷰에서 karrot:// 스킴이 막히는 경우 대응), 그 외는 karrot:// 스킴 사용
     const karrotAppLink = "karrot://tab/local-map?step=preview&localProfileId=20310796&name=메리츠화재+파트너스+충청센터&coords=127.37891884552228,36.35493361168889&referrer=web";
+    const karrotIntentLink = "intent://tab/local-map?step=preview&localProfileId=20310796&name=%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC+%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4+%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0&coords=127.37891884552228,36.35493361168889&referrer=web#Intent;scheme=karrot;package=com.towneers.www;S.browser_fallback_url=https%3A%2F%2Fwww.daangn.com%2Fkr%2Flocal-profile%2F%25EB%25A9%2594%25EB%25A6%25AC%25EC%25B8%25A0%25ED%2599%2594%25EC%259E%25AC-%25ED%258C%258C%25ED%258A%25B8%25EB%2584%2588%25EC%258A%25A4-%25EC%25B6%25A9%25EC%25B2%25AD%25EC%2584%25BC%25ED%2584%25B0-r9b6dx5pwz5d%2F%3Freferrer%3Dshare;end";
+    const isAndroid = /Android/i.test(navigator.userAgent);
     const karrotWebLink = "https://www.daangn.com/kr/local-profile/메리츠화재-파트너스-충청센터-r9b6dx5pwz5d/?referrer=share";
     document.querySelectorAll(".chat-btn, .sticky-btn").forEach((btn) => {
       btn.addEventListener("click", (event) => {
@@ -644,7 +647,7 @@
           cancelFallback();
           if (!document.hidden) window.location.href = karrotWebLink;
         }, 1200);
-        window.location.href = karrotAppLink;
+        window.location.href = isAndroid ? karrotIntentLink : karrotAppLink;
       });
     });
   </script>
