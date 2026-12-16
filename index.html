@@ -817,9 +817,9 @@
 
       const controller = new AbortController();
       const slowTimer = setTimeout(() => {
-        submitStatus.textContent = "접수 서비스 응답이 지연되고 있습니다. 잠시만 기다려 주세요.";
+        submitStatus.textContent = "접수 서비스 응답이 지연되고 있습니다. 중복 접수를 막기 위해 잠시만 기다려 주세요.";
       }, 4000);
-      const requestTimer = setTimeout(() => controller.abort(), 12000);
+      const requestTimer = setTimeout(() => controller.abort(), 25000);
 
       try {
         const data = new URLSearchParams(new FormData(form));
