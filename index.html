@@ -381,6 +381,13 @@
     }
     .submit-btn:active { transform: scale(0.985); }
     .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .submit-status {
+      color: #fff;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      margin-top: 12px;
+    }
+    .submit-status:empty { margin: 0; }
     .consent-box {
       margin-top: 14px;
       background: rgba(255,255,255,0.12);
@@ -714,6 +721,7 @@
         </div>
 
         <button type="submit" class="submit-btn" id="submitBtn">간편 지원서 제출하기</button>
+        <p id="submitStatus" class="submit-status" role="status"></p>
 
         <div class="consent-box">
           <label class="consent-left">
@@ -765,9 +773,6 @@
   </div>
 
   <script>
-    // FormSubmit target email
-    const TARGET_EMAIL = "proud0401@gmail.com";
-
     // Auto-hide sticky CTA when form is visible
     const stickyCta = document.getElementById("stickyCta");
     const applyForm = document.getElementById("apply-form");
@@ -788,17 +793,61 @@
     document.getElementById("closePrivacy").onclick = () => privacyModal.classList.remove("open");
     document.getElementById("closeSuccess").onclick = () => successModal.classList.remove("open");
 
-    // Native POST submit (no CORS hang) + auto-open success modal on ?submitted=1 return
     const form = document.getElementById("leadForm");
     const submitBtn = document.getElementById("submitBtn");
-    form.addEventListener("submit", (e) => {
-      if (!document.getElementById("consent").checked) {
-        e.preventDefault();
-        alert("개인정보 수집 및 이용에 동의해 주세요.");
+    const submitStatus = document.getElementById("submitStatus");
+    const consent = document.getElementById("consent");
+    const submitLabel = submitBtn.textContent;
+    const submitUrl = new URL(form.action);
+    submitUrl.pathname = "/ajax" + submitUrl.pathname;
+
+    form.addEventListener("submit", async (event) => {
+      if (!consent.checked || submitBtn.disabled) {
+        event.preventDefault();
         return;
       }
+
+      // The form's action remains available in browsers without these APIs.
+      if (typeof fetch !== "function" || typeof AbortController !== "function") return;
+
+      event.preventDefault();
       submitBtn.disabled = true;
       submitBtn.textContent = "접수 중입니다...";
+      submitStatus.textContent = "지원서 접수 결과를 확인하고 있습니다.";
+
+      const controller = new AbortController();
+      const slowTimer = setTimeout(() => {
+        submitStatus.textContent = "접수 서비스 응답이 지연되고 있습니다. 잠시만 기다려 주세요.";
+      }, 4000);
+      const requestTimer = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const data = new URLSearchParams(new FormData(form));
+        data.delete("_next");
+        // A standard form-encoded POST avoids an extra cross-origin preflight.
+        const response = await fetch(submitUrl.href, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: data,
+          signal: controller.signal
+        });
+        const result = response.ok ? await response.json() : null;
+
+        if (result?.success === true || result?.success === "true") {
+          form.reset();
+          submitStatus.textContent = "지원서가 접수되었습니다.";
+          successModal.classList.add("open");
+        } else {
+          submitStatus.textContent = "접수를 완료하지 못했습니다. 입력하신 내용은 그대로이니 잠시 후 다시 시도해 주세요.";
+        }
+      } catch {
+        submitStatus.textContent = "접수 여부를 확인하지 못했습니다. 입력하신 내용은 그대로입니다. 잠시 후에도 연락을 받지 못하면 다시 시도해 주세요.";
+      } finally {
+        clearTimeout(slowTimer);
+        clearTimeout(requestTimer);
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
     });
 
     if (new URLSearchParams(window.location.search).get("submitted") === "1") {
