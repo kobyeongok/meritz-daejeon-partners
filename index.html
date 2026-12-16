@@ -591,8 +591,8 @@
     <!-- 8. LEAD CAPTURE FORM -->
     <section id="apply-form" class="chat-sec" aria-labelledby="chat-title">
       <h2 id="chat-title">당근 채팅으로 지원하세요</h2>
-      <p class="chat-sub">버튼을 누르면 당근 앱 프로필이 열립니다. 이동 후 화면 하단의 ‘채팅 문의’ 버튼을 눌러 지점장 지원 의사를 남겨주세요.</p>
-      <a class="chat-btn" href="https://www.daangn.com/kr/local-profile/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC-%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4-%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0-r9b6dx5pwz5d/?referrer=share" target="_blank" rel="noopener">당근 프로필에서 채팅 문의하기</a>
+      <p class="chat-sub">버튼을 누르면 당근 앱 프로필이 열립니다. 프로필 화면에서 ‘채팅’ 버튼을 눌러 지점장 지원 의사를 남겨주세요.</p>
+      <a class="chat-btn" href="https://www.daangn.com/kr/local-profile/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC-%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4-%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0-r9b6dx5pwz5d/?referrer=share" target="_blank" rel="noopener">당근 앱에서 채팅 문의하기</a>
     </section>
 
     <footer>
@@ -608,7 +608,7 @@
 
   <!-- STICKY CTA -->
   <div class="sticky-cta" id="stickyCta">
-    <a href="https://www.daangn.com/kr/local-profile/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC-%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4-%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0-r9b6dx5pwz5d/?referrer=share" class="sticky-btn" target="_blank" rel="noopener">당근 프로필에서 채팅 문의하기</a>
+    <a href="https://www.daangn.com/kr/local-profile/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC-%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4-%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0-r9b6dx5pwz5d/?referrer=share" class="sticky-btn" target="_blank" rel="noopener">당근 앱에서 채팅 문의하기</a>
   </div>
 
   <script>
@@ -619,6 +619,34 @@
       stickyCta.inert = entry.isIntersecting;
     }, { threshold: 0.12 });
     observer.observe(chatSection);
+
+    // 당근 앱 프로필 딥링크를 먼저 시도하고, 앱이 열리지 않으면 웹 프로필로 이동
+    const karrotAppLink = "karrot://tab/local-map?step=preview&localProfileId=20310796&name=메리츠화재+파트너스+충청센터&coords=127.37891884552228,36.35493361168889&referrer=web";
+    const karrotWebLink = "https://www.daangn.com/kr/local-profile/메리츠화재-파트너스-충청센터-r9b6dx5pwz5d/?referrer=share";
+    document.querySelectorAll(".chat-btn, .sticky-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        let fallbackTimer = null;
+        const cancelFallback = () => {
+          if (fallbackTimer !== null) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = null;
+          }
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+          window.removeEventListener("pagehide", cancelFallback);
+        };
+        const onVisibilityChange = () => {
+          if (document.hidden) cancelFallback();
+        };
+        document.addEventListener("visibilitychange", onVisibilityChange);
+        window.addEventListener("pagehide", cancelFallback);
+        fallbackTimer = setTimeout(() => {
+          cancelFallback();
+          if (!document.hidden) window.location.href = karrotWebLink;
+        }, 1200);
+        window.location.href = karrotAppLink;
+      });
+    });
   </script>
 </body>
 </html>
