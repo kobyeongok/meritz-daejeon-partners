@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>메리츠화재 파트너스 충청센터(대전권역) 지점장 모집</title>
-  <meta name="description" content="영업비 0원 · DB 구입비 0원 · 의무 콜타임 NO! 교육비 3개월 최대 850만원(환수없음). 대전권역 메리츠화재 파트너스 지점장 30초 간편 지원." />
+  <meta name="description" content="영업비 0원 · DB 구입비 0원 · 의무 콜타임 NO! 교육비 3개월 최대 850만원(환수없음). 대전권역 메리츠화재 파트너스 지점장 모집 · 당근 채팅 상담." />
   <meta property="og:title" content="[대전권역] 메리츠화재 파트너스 지점장 모집" />
   <meta property="og:description" content="영업비·DB비용·의무콜 ZERO | 교육비 3개월 최대 850만원 · 1차월 파트너 5명 보장 배당" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
@@ -323,92 +323,41 @@
     }
     .notice-box strong { color: var(--red); display: block; font-size: 15px; margin-bottom: 4px; }
 
-    .form-sec {
+    .chat-sec {
       background: linear-gradient(180deg, #C80027 0%, #9E001E 100%);
       color: #fff;
       padding: 36px 20px 40px;
     }
-    .form-sec h2 {
+    .chat-sec h2 {
       font-size: 24px;
       font-weight: 900;
       text-align: center;
       margin-bottom: 6px;
     }
-    .form-sec .form-sub {
+    .chat-sec .chat-sub {
       text-align: center;
       font-size: 13.5px;
       color: #FFD6DC;
       margin-bottom: 22px;
     }
-    .field { margin-bottom: 13px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #fff;
-    }
-    .field label span { color: var(--gold); }
-    .field input, .field select {
-      width: 100%;
-      height: 48px;
-      border-radius: 10px;
-      border: none;
-      padding: 0 14px;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--navy);
-      background: #fff;
-      outline: none;
-    }
-    .field input:focus, .field select:focus {
-      box-shadow: 0 0 0 3px rgba(255, 229, 92, 0.55);
-    }
-    .submit-btn {
-      width: 100%;
-      height: 56px;
-      margin-top: 8px;
-      border: none;
+    .chat-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 360px;
+      min-height: 56px;
+      margin: 0 auto;
+      padding: 12px 16px;
       border-radius: 12px;
       background: #111827;
       color: #fff;
       font-size: 17px;
       font-weight: 900;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
-      transition: transform 0.12s ease, background 0.12s ease;
+      text-decoration: none;
     }
-    .submit-btn:active { transform: scale(0.985); }
-    .submit-btn:disabled { opacity: 0.65; cursor: not-allowed; }
-    .submit-status {
-      color: #fff;
-      font-size: 0.95rem;
-      line-height: 1.55;
-      margin-top: 12px;
-    }
-    .submit-status:empty { margin: 0; }
-    .consent-box {
-      margin-top: 14px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.3);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-    }
-    .consent-left { display: flex; align-items: center; gap: 8px; cursor: pointer; }
-    .consent-left input { width: 18px; height: 18px; accent-color: #111827; }
-    .consent-view {
-      color: var(--gold);
-      text-decoration: underline;
-      font-size: 12px;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
+    .chat-btn:focus-visible, .sticky-btn:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: -5px;
     }
 
     /* FOOTER */
@@ -455,29 +404,6 @@
       box-shadow: 0 8px 22px rgba(200,0,39,0.38);
     }
 
-    /* MODAL */
-    .modal-bg {
-      position: fixed; inset: 0;
-      background: rgba(0,0,0,0.6);
-      display: none; align-items: center; justify-content: center;
-      padding: 20px; z-index: 200;
-    }
-    .modal-bg.open { display: flex; }
-    .modal-card {
-      background: #fff;
-      color: var(--text);
-      width: 100%;
-      max-width: 420px;
-      border-radius: 16px;
-      padding: 24px 20px;
-      text-align: center;
-    }
-    .modal-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 10px; color: var(--navy); }
-    .modal-card p { font-size: 13.5px; color: #4B5563; line-height: 1.6; margin-bottom: 18px; text-align: left; }
-    .modal-close {
-      width: 100%; height: 46px; border: none; border-radius: 10px;
-      background: var(--navy); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
-    }
   </style>
 </head>
 <body>
@@ -663,74 +589,10 @@
     </div>
 
     <!-- 8. LEAD CAPTURE FORM -->
-    <section id="apply-form" class="form-sec">
-      <h2>30초 간편 지원서 작성</h2>
-      <p class="form-sub">작성해 주시면 대전권역 담당자가 확인 후 빠르게 연락드립니다.</p>
-
-      <form id="leadForm" action="https://formsubmit.co/proud0401@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="[당근광고] 메리츠 파트너스 대전권역 지점장 신규 지원!" />
-        <input type="hidden" name="_template" value="table" />
-        <input type="hidden" name="_captcha" value="false" />
-        <input type="hidden" name="_next" value="https://kobyeongok.github.io/meritz-daejeon-partners/?submitted=1" />
-        <div class="field">
-          <label for="name">이름 <span>*</span></label>
-          <input type="text" id="name" name="이름" placeholder="성함을 입력해 주세요" required />
-        </div>
-        <div class="field">
-          <label for="phone">연락처 (숫자만 입력) <span>*</span></label>
-          <input type="tel" id="phone" name="연락처" placeholder="예: 01012345678" required />
-        </div>
-        <div class="field">
-          <label for="birth">출생연도 (4자리) <span>*</span></label>
-          <input type="text" id="birth" name="출생연도" inputmode="numeric" maxlength="6" placeholder="예: 1985" required />
-        </div>
-        <div class="field">
-          <label for="region">거주 / 근무 희망 지역 <span>*</span></label>
-          <select id="region" name="거주지역" required>
-            <option value="">지역을 선택해 주세요</option>
-            <option value="대전 서구">대전 서구</option>
-            <option value="대전 유성구">대전 유성구</option>
-            <option value="대전 중구">대전 중구</option>
-            <option value="대전 동구">대전 동구</option>
-            <option value="대전 대덕구">대전 대덕구</option>
-            <option value="세종특별자치시">세종특별자치시</option>
-            <option value="충남 (천안·아산·계룡 등)">충남 (천안·아산·계룡 등)</option>
-            <option value="충북 (청주·옥천 등)">충북 (청주·옥천 등)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="career">관련 경력 여부 <span>*</span></label>
-          <select id="career" name="경력여부" required>
-            <option value="">선택해 주세요</option>
-            <option value="TM·TC 영업 경력">TM·TC 영업 경력</option>
-            <option value="보험 설계사(전속/GA) 경력">보험 설계사(전속/GA) 경력</option>
-            <option value="일반 영업·조직 관리 경력">일반 영업·조직 관리 경력</option>
-            <option value="고객 상담·자영업 경험">고객 상담·자영업 경험</option>
-            <option value="경력 무관 / 신규 도전">경력 무관 / 신규 도전</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="calltime">통화 / 상담 가능 시간 <span>*</span></label>
-          <select id="calltime" name="상담가능시간" required>
-            <option value="">선택해 주세요</option>
-            <option value="오전 10:00 ~ 12:00">오전 10:00 ~ 12:00</option>
-            <option value="오후 14:00 ~ 16:00">오후 14:00 ~ 16:00</option>
-            <option value="오후 18:00 ~ 20:00">오후 18:00 ~ 20:00</option>
-            <option value="시간 무관 / 문자·카톡 먼저 선호">시간 무관 / 문자·카톡 먼저 선호</option>
-          </select>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">간편 지원서 제출하기</button>
-        <p id="submitStatus" class="submit-status" role="status"></p>
-
-        <div class="consent-box">
-          <label class="consent-left">
-            <input type="checkbox" id="consent" checked required />
-            <span>[필수] 개인정보 수집 및 이용 동의</span>
-          </label>
-          <button type="button" class="consent-view" id="openPrivacy">내용 보기</button>
-        </div>
-      </form>
+    <section id="apply-form" class="chat-sec" aria-labelledby="chat-title">
+      <h2 id="chat-title">당근 채팅으로 지원하세요</h2>
+      <p class="chat-sub">당근 앱에서 메리츠화재 파트너스 충청센터의 ‘채팅 문의’를 눌러 지점장 지원 의사를 남겨주세요.</p>
+      <a class="chat-btn" href="https://www.daangn.com/kr/local-profile/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC-%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4-%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0-r9b6dx5pwz5d/">당근 채팅으로 신청하기</a>
     </section>
 
     <footer>
@@ -746,117 +608,17 @@
 
   <!-- STICKY CTA -->
   <div class="sticky-cta" id="stickyCta">
-    <a href="#apply-form" class="sticky-btn">30초 이내 간편 지원하기 ▼</a>
-  </div>
-
-  <!-- PRIVACY MODAL -->
-  <div class="modal-bg" id="privacyModal">
-    <div class="modal-card">
-      <h3>개인정보 수집 및 이용 동의</h3>
-      <p>
-        1. 수집 항목: 이름, 연락처, 출생연도, 거주지역, 경력여부, 상담가능시간<br />
-        2. 수집 목적: 메리츠화재 파트너스 충청센터(대전권역) 지점장 채용 상담 및 1:1 안내<br />
-        3. 보유 및 이용 기간: 상담 완료 후 3개월 또는 동의 철회 시 즉시 파기<br />
-        * 귀하는 동의를 거부할 권리가 있으나, 거부 시 채용 상담 접수가 제한될 수 있습니다.
-      </p>
-      <button type="button" class="modal-close" id="closePrivacy">확인</button>
-    </div>
-  </div>
-
-  <!-- SUCCESS MODAL -->
-  <div class="modal-bg" id="successModal">
-    <div class="modal-card">
-      <h3>지원이 정상 접수되었습니다! 🎉</h3>
-      <p style="text-align:center;">
-        메리츠화재 파트너스 충청센터(대전권역) 담당자가<br />
-        확인 후 요청하신 시간에 빠르게 연락드리겠습니다.
-      </p>
-      <button type="button" class="modal-close" id="closeSuccess">확인</button>
-    </div>
+    <a href="https://www.daangn.com/kr/local-profile/%EB%A9%94%EB%A6%AC%EC%B8%A0%ED%99%94%EC%9E%AC-%ED%8C%8C%ED%8A%B8%EB%84%88%EC%8A%A4-%EC%B6%A9%EC%B2%AD%EC%84%BC%ED%84%B0-r9b6dx5pwz5d/" class="sticky-btn">당근 채팅으로 신청하기</a>
   </div>
 
   <script>
-    // Auto-hide sticky CTA when form is visible
     const stickyCta = document.getElementById("stickyCta");
-    const applyForm = document.getElementById("apply-form");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          stickyCta.classList.toggle("hidden", e.isIntersecting);
-        });
-      },
-      { threshold: 0.12 }
-    );
-    observer.observe(applyForm);
-
-    // Modals
-    const privacyModal = document.getElementById("privacyModal");
-    const successModal = document.getElementById("successModal");
-    document.getElementById("openPrivacy").onclick = () => privacyModal.classList.add("open");
-    document.getElementById("closePrivacy").onclick = () => privacyModal.classList.remove("open");
-    document.getElementById("closeSuccess").onclick = () => successModal.classList.remove("open");
-
-    const form = document.getElementById("leadForm");
-    const submitBtn = document.getElementById("submitBtn");
-    const submitStatus = document.getElementById("submitStatus");
-    const consent = document.getElementById("consent");
-    const submitLabel = submitBtn.textContent;
-    const submitUrl = new URL(form.action);
-    submitUrl.pathname = "/ajax" + submitUrl.pathname;
-
-    form.addEventListener("submit", async (event) => {
-      if (!consent.checked || submitBtn.disabled) {
-        event.preventDefault();
-        return;
-      }
-
-      // The form's action remains available in browsers without these APIs.
-      if (typeof fetch !== "function" || typeof AbortController !== "function") return;
-
-      event.preventDefault();
-      submitBtn.disabled = true;
-      submitBtn.textContent = "접수 중입니다...";
-      submitStatus.textContent = "지원서 접수 결과를 확인하고 있습니다.";
-
-      const controller = new AbortController();
-      const slowTimer = setTimeout(() => {
-        submitStatus.textContent = "접수 서비스 응답이 지연되고 있습니다. 중복 접수를 막기 위해 잠시만 기다려 주세요.";
-      }, 4000);
-      const requestTimer = setTimeout(() => controller.abort(), 25000);
-
-      try {
-        const data = new URLSearchParams(new FormData(form));
-        data.delete("_next");
-        // A standard form-encoded POST avoids an extra cross-origin preflight.
-        const response = await fetch(submitUrl.href, {
-          method: "POST",
-          headers: { Accept: "application/json" },
-          body: data,
-          signal: controller.signal
-        });
-        const result = response.ok ? await response.json() : null;
-
-        if (result?.success === true || result?.success === "true") {
-          form.reset();
-          submitStatus.textContent = "지원서가 접수되었습니다.";
-          successModal.classList.add("open");
-        } else {
-          submitStatus.textContent = "접수를 완료하지 못했습니다. 입력하신 내용은 그대로이니 잠시 후 다시 시도해 주세요.";
-        }
-      } catch {
-        submitStatus.textContent = "접수 여부를 확인하지 못했습니다. 입력하신 내용은 그대로입니다. 잠시 후에도 연락을 받지 못하면 다시 시도해 주세요.";
-      } finally {
-        clearTimeout(slowTimer);
-        clearTimeout(requestTimer);
-        submitBtn.disabled = false;
-        submitBtn.textContent = submitLabel;
-      }
-    });
-
-    if (new URLSearchParams(window.location.search).get("submitted") === "1") {
-      successModal.classList.add("open");
-      window.history.replaceState({}, document.title, window.location.pathname);
-    }
+    const chatSection = document.getElementById("apply-form");
+    const observer = new IntersectionObserver(([entry]) => {
+      stickyCta.classList.toggle("hidden", entry.isIntersecting);
+      stickyCta.inert = entry.isIntersecting;
+    }, { threshold: 0.12 });
+    observer.observe(chatSection);
   </script>
 </body>
 </html>
