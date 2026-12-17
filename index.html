@@ -158,6 +158,13 @@
   .cta svg{width:19px;height:19px;flex:0 0 auto}
   .cta-note{margin:18px 0 0;font-size:14px;line-height:1.8;color:var(--muted)}
   .cta-note strong{color:var(--ink)}
+  .cta[disabled]{opacity:.75;cursor:progress;box-shadow:none}
+  #apply-msg{
+    margin:18px auto 0;max-width:480px;border-radius:14px;padding:16px 18px;
+    font-size:15.5px;line-height:1.7;font-weight:700;text-align:center;
+  }
+  #apply-msg.ok{background:#eef8f1;border:1px solid #bce3cc;color:#1a6b44}
+  #apply-msg.err{background:#fdf1f3;border:1px solid #f2c4cc;color:#a11428}
 
   /* ---------- Footer ---------- */
   footer{background:var(--navy);color:#c7d5e1;padding:44px 0 calc(128px + var(--bottom-pad))}
@@ -336,20 +343,98 @@
         <p class="section-lede reveal">지원 여부는 설명을 들으신 뒤 결정하셔도 괜찮습니다.<br />먼저 1:1 조건 안내부터 받아보세요.</p>
 
         <div class="cta-block reveal" id="apply">
-          <form id="apply-form" action="https://formsubmit.co/proud0401@gmail.com" method="POST" style="text-align:left;max-width:480px;margin:0 auto;display:grid;gap:12px">
-            <input type="hidden" name="_subject" value="[메리츠 파트너스] 인터뷰 신청">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="https://kobyeongok.github.io/meritz-daejeon-partners/?applied=1#apply">
-            <label>이름<input required name="이름" autocomplete="name" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px"></label>
-            <label>연락처<input required name="연락처" type="tel" autocomplete="tel" placeholder="010-0000-0000" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px"></label>
-            <label>보험 경력<select required name="보험경력" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px;background:#fff"><option value="">선택해 주세요</option><option>TM</option><option>TC</option><option>전속</option><option>대리점</option><option>영업관리</option><option>기타</option></select></label>
-            <label>연락 가능한 날짜<input required name="연락가능날짜" type="date" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px"></label>
-            <label>연락 가능한 시간<select required name="연락가능시간" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px;background:#fff"><option value="">선택해 주세요</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select></label>
-            <label style="font-size:13px;color:#666"><input required type="checkbox"> 개인정보 수집·이용에 동의합니다. (상담 안내 목적, 상담 종료 후 파기)</label>
+          <!-- 신청 접수는 Google Forms(docs.google.com/forms)로 바로 전송됩니다.
+               폼 응답은 '메리츠 파트너스 충청센터 인터뷰 신청' 설문지에 쌓입니다.
+               entry 번호: 이름 1721894682 · 연락처 403893566 · 보험경력 1974220874 ·
+               연락가능날짜 1439381082 · 연락가능시간 1931178139 · 동의 1532790161 -->
+          <form id="apply-form" action="https://docs.google.com/forms/d/e/1FAIpQLSfETcqck9XMryq5PaI5RvKltJRT-7RenYT7dhrvk86SPf1NSA/formResponse" method="POST" style="text-align:left;max-width:480px;margin:0 auto;display:grid;gap:12px">
+            <label>이름<input required name="entry.1721894682" autocomplete="name" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px"></label>
+            <label>연락처<input required name="entry.403893566" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px"></label>
+            <label>보험 경력<select required name="entry.1974220874" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px;background:#fff"><option value="">선택해 주세요</option><option>TM</option><option>TC</option><option>전속</option><option>대리점</option><option>영업관리</option><option>기타</option></select></label>
+            <label>연락 가능한 날짜<input required name="entry.1439381082" type="date" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px"></label>
+            <label>연락 가능한 시간<select required name="entry.1931178139" style="display:block;width:100%;margin-top:6px;padding:14px;border:1px solid #d8dbe2;border-radius:12px;font-size:16px;background:#fff"><option value="">선택해 주세요</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option></select></label>
+            <label style="font-size:13px;color:#666"><input required type="checkbox" name="entry.1532790161" value="동의합니다"> 개인정보 수집·이용에 동의합니다. (상담 안내 목적, 상담 종료 후 파기)</label>
             <button class="cta" type="submit" style="border:0;cursor:pointer;width:100%">인터뷰 신청하기</button>
           </form>
-          <p id="apply-msg" style="display:none;text-align:center;font-weight:700;margin-top:16px"></p>
-          
+          <script>
+          /* 신청 폼: Google Forms로 백그라운드 전송 — 페이지 이동 없이 바로 접수 처리 */
+          (function () {
+            var form = document.getElementById("apply-form");
+            if (!form) return;
+            var btn = form.querySelector('button[type="submit"]');
+            var msg = document.getElementById("apply-msg");
+            var btnLabel = btn ? btn.textContent : "";
+            var busy = false;
+
+            function show(kind, text) {
+              msg.className = kind;
+              msg.textContent = text;
+              msg.style.display = "block";
+              if (msg.scrollIntoView) { try { msg.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} }
+            }
+
+            function unlock() {
+              busy = false;
+              if (!btn) return;
+              btn.disabled = false;
+              btn.removeAttribute("aria-busy");
+              btn.textContent = btnLabel;
+            }
+
+            form.addEventListener("submit", function (e) {
+              if (busy) { e.preventDefault(); return; }
+              if (form.checkValidity && !form.checkValidity()) { return; }  /* 브라우저 기본 검증 안내 */
+              e.preventDefault();
+              busy = true;
+              if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "접수 중..."; }
+              msg.style.display = "none";
+
+              var params = new URLSearchParams();
+              new FormData(form).forEach(function (value, key) {
+                if (key === "entry.1439381082") {          /* 날짜 문항은 년·월·일로 나눠 전송 */
+                  var p = String(value).split("-");
+                  if (p.length === 3) {
+                    params.append("entry.1439381082_year", p[0]);
+                    params.append("entry.1439381082_month", String(+p[1]));
+                    params.append("entry.1439381082_day", String(+p[2]));
+                    return;
+                  }
+                }
+                params.append(key, value);
+              });
+
+              var settled = false;
+              var timer = setTimeout(function () {
+                if (settled) return;
+                settled = true;
+                unlock();
+                show("err", "접수가 조금 늦어지고 있습니다. 잠시 후 다시 한 번 신청해 주세요.");
+              }, 15000);
+
+              fetch(form.action, {
+                method: "POST",
+                mode: "no-cors",
+                keepalive: true,
+                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+                body: params
+              }).then(function () {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                form.reset();
+                form.style.display = "none";
+                show("ok", "신청이 접수되었습니다. 담당자가 남겨 주신 연락처로 순서대로 연락드리겠습니다.");
+              }).catch(function () {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                unlock();
+                show("err", "전송에 실패했습니다. 잠시 후 다시 신청해 주세요.");
+              });
+            });
+          })();
+          </script>
+          <p id="apply-msg" role="status" aria-live="polite" style="display:none"></p>
           <p class="cta-note">신청하시면 담당자가 순서대로 연락드립니다.</p>
         </div>
       </div>
