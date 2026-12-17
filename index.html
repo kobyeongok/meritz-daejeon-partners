@@ -356,15 +356,17 @@
             <label style="font-size:13px;color:#666"><input required type="checkbox" name="entry.1532790161" value="동의합니다"> 개인정보 수집·이용에 동의합니다. (상담 안내 목적, 상담 종료 후 파기)</label>
             <button class="cta" type="submit" style="border:0;cursor:pointer;width:100%">인터뷰 신청하기</button>
           </form>
+          <iframe name="apply-sink" id="apply-sink" title="신청 전송" aria-hidden="true" tabindex="-1" style="display:none;width:0;height:0;border:0"></iframe>
           <script>
-          /* 신청 폼: Google Forms로 백그라운드 전송 — 페이지 이동 없이 바로 접수 처리 */
+          /* 신청 폼: 숨은 iframe으로 Google Forms에 전송 — 페이지 이동 없이 바로 접수 처리 */
           (function () {
             var form = document.getElementById("apply-form");
             if (!form) return;
             var btn = form.querySelector('button[type="submit"]');
             var msg = document.getElementById("apply-msg");
+            var sink = document.getElementById("apply-sink");
             var btnLabel = btn ? btn.textContent : "";
-            var busy = false;
+            var busy = false, done = false, timer = null;
 
             function show(kind, text) {
               msg.className = kind;
@@ -381,56 +383,66 @@
               btn.textContent = btnLabel;
             }
 
+            function finish(ok, text) {
+              if (done) return;
+              done = true;
+              if (timer) { clearTimeout(timer); timer = null; }
+              if (!ok) { unlock(); show("err", text); return; }
+              busy = false;
+              try { form.reset(); } catch (e) {}
+              form.style.display = "none";
+              show("ok", "신청이 접수되었습니다. 담당자가 남겨 주신 연락처로 순서대로 연락드리겠습니다.");
+            }
+
+            /* 날짜 문항은 구글 폼이 년·월·일을 따로 받습니다 */
+            function prepareDate() {
+              var el = form.querySelector('input[type="date"]');
+              if (!el || !el.value) return "";
+              var base = el.getAttribute("data-entry") || el.getAttribute("name") || "";
+              el.setAttribute("data-entry", base);
+              var parts = el.value.split("-");
+              var suffix = ["_year", "_month", "_day"];
+              for (var i = 0; i < 3; i++) {
+                var nm = base + suffix[i];
+                var h = form.querySelector('input[type="hidden"][name="' + nm + '"]');
+                if (!h) {
+                  h = document.createElement("input");
+                  h.type = "hidden";
+                  h.name = nm;
+                  form.appendChild(h);
+                }
+                h.value = String(+parts[i]);
+              }
+              el.setAttribute("name", "");   /* 원래 이름으로는 전송하지 않음 */
+              return base;
+            }
+
+            if (sink) {
+              sink.addEventListener("load", function () {
+                if (!busy) return;               /* 처음 about:blank 로드는 무시 */
+                finish(true);
+              });
+            }
+
             form.addEventListener("submit", function (e) {
               if (busy) { e.preventDefault(); return; }
               if (form.checkValidity && !form.checkValidity()) { return; }  /* 브라우저 기본 검증 안내 */
               e.preventDefault();
               busy = true;
+              done = false;
               if (btn) { btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.textContent = "접수 중..."; }
               msg.style.display = "none";
-
-              var params = new URLSearchParams();
-              new FormData(form).forEach(function (value, key) {
-                if (key === "entry.1439381082") {          /* 날짜 문항은 년·월·일로 나눠 전송 */
-                  var p = String(value).split("-");
-                  if (p.length === 3) {
-                    params.append("entry.1439381082_year", p[0]);
-                    params.append("entry.1439381082_month", String(+p[1]));
-                    params.append("entry.1439381082_day", String(+p[2]));
-                    return;
-                  }
-                }
-                params.append(key, value);
-              });
-
-              var settled = false;
-              var timer = setTimeout(function () {
-                if (settled) return;
-                settled = true;
-                unlock();
-                show("err", "접수가 조금 늦어지고 있습니다. 잠시 후 다시 한 번 신청해 주세요.");
-              }, 15000);
-
-              fetch(form.action, {
-                method: "POST",
-                mode: "no-cors",
-                keepalive: true,
-                headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-                body: params
-              }).then(function () {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timer);
-                form.reset();
-                form.style.display = "none";
-                show("ok", "신청이 접수되었습니다. 담당자가 남겨 주신 연락처로 순서대로 연락드리겠습니다.");
-              }).catch(function () {
-                if (settled) return;
-                settled = true;
-                clearTimeout(timer);
-                unlock();
-                show("err", "전송에 실패했습니다. 잠시 후 다시 신청해 주세요.");
-              });
+              try {
+                prepareDate();
+                form.setAttribute("target", "apply-sink");
+                form.submit();
+              } catch (err) {
+                finish(false, "전송을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요. (" + ((err && err.message) || err) + ")");
+                return;
+              }
+              timer = setTimeout(function () {
+                finish(false, "전송이 확인되지 않았습니다. 잠시 후 다시 신청해 주세요.");
+              }, 12000);
             });
           })();
           </script>
